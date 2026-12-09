@@ -223,7 +223,7 @@ function startLiveLocation(){
 }
 function stopLiveLocation(hide=true){
  if(locationWatchId!==null){navigator.geolocation.clearWatch(locationWatchId);locationWatchId=null}
- if(hide)updateLocationStatus('',false);
+ if(hide){if(userLocationMarker){userLocationMarker.remove();userLocationMarker=null}const source=map.getSource('user-location-accuracy');if(source)source.setData({type:'FeatureCollection',features:[]});lastUserCoords=null;locationHasCentered=false;updateLocationStatus('',false)}
 }
 const map=new maplibregl.Map({container:'map',center:[110.415,-6.985],zoom:12.2,pitch:0,bearing:0,style:'https://tiles.openfreemap.org/styles/liberty'});
 map.addControl(new maplibregl.NavigationControl({showCompass:true}),'bottom-right');
